@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NusaMart - toko online sederhana untuk demonstrasi proyek front-end.">
+  <title>NusaMart | Belanja Mudah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+ :root{--ink:#18231f;--muted:#75817b;--green:#176b50;--mint:#dff2e9;--cream:#f8f8f3;--line:#e8ece8;--orange:#f2a65a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff}button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1120px,calc(100% - 44px));margin:auto}
+.site-header{height:76px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}.nav-wrap,.main-nav,.cart-button,.brand{display:flex;align-items:center}.nav-wrap{height:100%;justify-content:space-between}.brand{text-decoration:none;color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-1px}.brand>span:last-child{color:var(--green)}.brand-mark{display:grid;place-items:center;width:31px;height:31px;background:var(--green);color:white;border-radius:10px;margin-right:9px;font-size:16px}.main-nav{gap:32px}.main-nav a{font-size:13px;color:#59645e;text-decoration:none;font-weight:600}.main-nav a:hover{color:var(--green)}.cart-button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 12px 9px 16px;gap:9px;font-size:12px;font-weight:700}.cart-button b{background:var(--green);color:white;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-size:10px}.cart-icon{font-size:16px}
+.hero{background:var(--cream);overflow:hidden}.hero-grid{min-height:475px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--green)}h1,h2,p{margin-top:0}.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.08;letter-spacing:-2.8px;max-width:550px;margin:18px 0}.hero h1 em,.about-inner h2 em{font-family:Georgia,serif;color:var(--green);font-weight:400}.hero-copy>p{color:var(--muted);font-size:14px;line-height:1.8;max-width:440px;margin-bottom:26px}.primary-link{display:inline-flex;align-items:center;gap:30px;background:var(--green);color:white;text-decoration:none;padding:14px 19px;border-radius:8px;font-size:12px;font-weight:700;box-shadow:0 8px 18px #176b5024}.primary-link span{font-size:18px}.hero-note{margin-top:24px;color:#77817b;font-size:10px}.note-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5db58c;margin-right:7px}.hero-art{height:390px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;border:1px solid #d7e5dc;border-radius:50%;width:340px;height:340px}.orbit-two{width:270px;height:270px;border-style:dashed}.hero-card{position:relative;width:235px;height:285px;border-radius:18px;background:#dceee3;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 22px 55px #244d3520;transform:rotate(5deg)}.hero-bag{font-size:82px;margin-bottom:12px}.hero-card span{font-size:9px;letter-spacing:3px;color:var(--green);font-weight:800}.hero-card strong{text-align:center;font-size:28px;line-height:1.1;margin:10px 0}.hero-card small{color:#668073;font-size:10px}.float-tag{position:absolute;background:white;padding:12px 16px;border-radius:9px;box-shadow:0 8px 28px #1a39221a;font-size:11px;font-weight:700}.tag-top{top:65px;right:30px}.tag-bottom{bottom:65px;left:15px}
+.benefits{border-bottom:1px solid var(--line)}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.benefit-grid>div{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line)}.benefit-grid>div:last-child{border:0}.benefit-grid>div>span{font-size:22px}.benefit-grid p{margin:0;display:flex;flex-direction:column;gap:3px}.benefit-grid b{font-size:11px}.benefit-grid small{font-size:10px;color:var(--muted)}
+.products-section{padding-top:76px;padding-bottom:86px}.section-heading{display:flex;justify-content:space-between;align-items:end}.section-heading h2,.about-inner h2{font-size:34px;letter-spacing:-1.4px;margin:10px 0 5px}.section-heading p{font-size:12px;color:var(--muted);margin:0}.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 13px;width:230px;height:42px;gap:9px}.search-box span{font-size:23px;color:var(--muted)}.search-box input{border:0;outline:0;width:100%;font-size:11px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:30px 0 22px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 15px;font-size:10px;color:#64716a}.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}.sort-label{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:8px}.sort-label select{border:1px solid var(--line);border-radius:6px;padding:8px;background:white;color:var(--ink);font-size:10px}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s;background:#fff}.product-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #162e1c0d}.product-visual{height:190px;display:grid;place-items:center;position:relative;background:var(--product-bg);font-size:75px}.product-visual .tag{position:absolute;top:12px;left:12px;background:white;border-radius:20px;padding:5px 9px;font-size:8px;font-weight:800;color:var(--green)}.product-info{padding:15px}.product-category{font-size:9px;color:var(--muted)}.product-info h3{font-size:13px;margin:6px 0 12px}.product-bottom{display:flex;justify-content:space-between;align-items:center}.price{font-size:13px;font-weight:800}.add-button{border:0;border-radius:7px;background:var(--mint);color:var(--green);font-size:10px;font-weight:800;padding:9px 11px}.add-button:hover{background:var(--green);color:white}.empty-state{text-align:center;color:var(--muted);padding:40px}.hidden{display:none!important}
+.about-section{background:#f3f7f2;padding:58px 0}.about-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}.about-inner h2{line-height:1.2}.about-inner>p{color:var(--muted);font-size:13px;line-height:1.9;margin:0;max-width:470px}footer{padding:24px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between}.footer-inner p{margin:0;color:var(--muted);font-size:10px}
+.overlay{position:fixed;inset:0;background:#10231bb0;z-index:20}.cart-drawer{position:fixed;z-index:21;right:0;top:0;height:100%;width:min(420px,100%);background:#fff;transform:translateX(105%);transition:transform .28s ease;padding:25px;display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.drawer-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-header h2{margin:6px 0 0;font-size:25px}.icon-button{border:1px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px}.cart-items{overflow:auto;flex:1}.cart-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.cart-thumb{height:58px;border-radius:8px;background:var(--product-bg);display:grid;place-items:center;font-size:27px}.cart-row h4{font-size:11px;margin:0 0 5px}.cart-row small{font-size:10px;color:var(--muted)}.qty-control{display:flex;align-items:center;gap:8px;margin-top:8px}.qty-control button{border:1px solid var(--line);background:#fff;width:22px;height:22px;border-radius:5px}.remove-button{border:0;background:none;color:#a56c62;font-size:10px;margin-top:5px;padding:0}.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted)}.cart-empty span{font-size:40px}.cart-empty b{color:var(--ink);font-size:13px}.cart-empty small{font-size:11px}.cart-summary{border-top:1px solid var(--line);padding-top:18px}.cart-summary>div,.order-total{display:flex;justify-content:space-between;font-size:13px}.cart-summary>small{display:block;color:var(--muted);font-size:9px;margin:10px 0 16px}.checkout-button{border:0;background:var(--green);color:white;border-radius:8px;padding:14px;width:100%;font-size:12px;font-weight:800;display:flex;justify-content:space-between}.checkout-button:disabled{opacity:.4;cursor:not-allowed}
+.modal-backdrop{position:fixed;inset:0;background:#10231bb8;z-index:30;display:grid;place-items:center;padding:20px}.checkout-modal{background:white;border-radius:16px;padding:35px;max-width:390px;width:100%;text-align:center;position:relative}.modal-close{position:absolute;right:15px;top:15px}.success-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--green);font-size:24px;margin:0 auto 18px}.checkout-modal h2{font-size:25px;margin:9px 0}.checkout-modal p{font-size:12px;color:var(--muted);line-height:1.7}.order-total{border-top:1px solid var(--line);padding:15px 0;margin:20px 0}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#172a22;color:white;border-radius:30px;padding:11px 18px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:0;padding-top:55px}.hero-art{height:330px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-note{margin-bottom:0}.product-grid{grid-template-columns:repeat(2,1fr)}.about-inner{gap:25px}.main-nav{gap:15px}}
+@media(max-width:540px){.container{width:min(100% - 30px,1120px)}.site-header{height:66px}.main-nav{display:none}.cart-button{padding:7px 9px 7px 12px}.hero h1{font-size:42px}.hero-grid{min-height:auto}.hero-art{height:300px}.art-orbit{width:280px;height:280px}.orbit-two{width:225px;height:225px}.hero-card{width:190px;height:235px}.hero-bag{font-size:65px}.hero-card strong{font-size:23px}.tag-top{right:0}.tag-bottom{left:0}.benefit-grid{gap:12px}.benefit-grid>div{justify-content:flex-start;border:0}.benefit-grid>div>span{font-size:18px}.benefit-grid small{display:none}.benefit-grid b{font-size:9px}.products-section{padding-top:55px;padding-bottom:60px}.section-heading{align-items:flex-start;gap:18px;flex-direction:column}.search-box{width:100%}.toolbar{align-items:flex-start;gap:15px;flex-direction:column}.product-grid{gap:11px}.product-visual{height:145px;font-size:57px}.product-info{padding:11px}.product-info h3{font-size:11px}.price{font-size:11px}.add-button{padding:8px;font-size:9px}.about-inner{grid-template-columns:1fr;gap:10px}.about-inner h2{font-size:29px}.footer-inner{align-items:flex-start;gap:15px;flex-direction:column}.footer-inner p{line-height:1.6}}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="NusaMart beranda"><span class="brand-mark">N</span>Nusa<span>Mart.</span></a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a>
+      </nav>
+      <button class="cart-button" id="openCart" aria-label="Buka keranjang">
+        <span>Keranjang</span><span class="cart-icon">🛒</span><b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">TOKO ONLINE PILIHAN</span>
+          <h1>Temukan barang favoritmu, <em>lebih mudah.</em></h1>
+          <p>Belanja kebutuhan sehari-hari dan produk pilihan dengan pengalaman yang praktis, nyaman, dan menyenangkan.</p>
+          <a class="primary-link" href="#produk">Mulai Belanja <span>→</span></a>
+          <div class="hero-note"><span class="note-dot"></span> Demo toko online • Aman untuk dicoba</div>
+        </div>
+        <div class="hero-art">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="hero-card"><div class="hero-bag">🛍️</div><span>GOOD FINDS</span><strong>Everyday<br>essentials.</strong><small>Belanja jadi lebih seru</small></div>
+          <div class="float-tag tag-top">✨ Pilihan terbaik</div>
+          <div class="float-tag tag-bottom">📦 Siap dikirim</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefit-grid">
+        <div><span>🚚</span><p><b>Belanja praktis</b><small>Pilih produk dengan mudah</small></p></div>
+        <div><span>🔒</span><p><b>Demo aman</b><small>Checkout simulasi</small></p></div>
+        <div><span>💬</span><p><b>Layanan ramah</b><small>Pengalaman sederhana</small></p></div>
+      </div>
+    </section>
+
+    <section class="products-section container" id="produk">
+      <div class="section-heading">
+        <div><span class="eyebrow">KOLEKSI KAMI</span><h2>Produk pilihan</h2><p>Pilih produk yang kamu sukai.</p></div>
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk..." aria-label="Cari produk"></div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="categoryFilters">
+          <button class="filter active" data-category="Semua">Semua</button>
+          <button class="filter" data-category="Elektronik">Elektronik</button>
+          <button class="filter" data-category="Fashion">Fashion</button>
+          <button class="filter" data-category="Aksesori">Aksesori</button>
+        </div>
+        <label class="sort-label">Urutkan
+          <select id="sortSelect"><option value="default">Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state hidden" id="emptyState">Produk tidak ditemukan. Coba kata kunci lain.</p>
+    </section>
+
+    <section class="about-section" id="tentang">
+      <div class="container about-inner"><div><span class="eyebrow">TENTANG NUSAMART</span><h2>Belanja sederhana,<br><em>pengalaman berharga.</em></h2></div><p>NusaMart adalah contoh toko online sederhana yang dibuat sebagai proyek pembelajaran front-end. Seluruh fitur berjalan di browser dan transaksi checkout hanya berupa simulasi.</p></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">N</span>Nusa<span>Mart.</span></a><p>© 2026 NusaMart. Proyek pembelajaran HTML, CSS, dan JavaScript.</p></div></footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">BELANJA KAMU</span><h2>Keranjang</h2></div><button class="icon-button" id="closeCart" aria-label="Tutup keranjang">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>🛒</span><b>Keranjang masih kosong</b><small>Yuk, temukan produk favoritmu.</small></div>
+    <div class="cart-summary"><div><span>Subtotal</span><strong id="subtotal">Rp0</strong></div><small>Biaya pengiriman dihitung saat konfirmasi (simulasi).</small><button class="checkout-button" id="checkoutButton" disabled>Checkout <span>→</span></button></div>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-button modal-close" id="closeModal" aria-label="Tutup">✕</button>
+      <div class="success-icon">✓</div><span class="eyebrow">PESANAN DEMO</span><h2 id="checkoutTitle">Checkout berhasil!</h2>
+      <p>Terima kasih sudah mencoba NusaMart. Ini hanya simulasi, tidak ada pembayaran atau pengiriman sungguhan.</p>
+      <div class="order-total"><span>Total pesanan</span><strong id="orderTotal">Rp0</strong></div>
+      <button class="checkout-button" id="finishCheckout">Kembali berbelanja</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const products = [
+  {id:1,name:"Headphone Wireless",category:"Elektronik",price:185000,emoji:"🎧",bg:"#e5edfa",tag:"Populer"},
+  {id:2,name:"Jam Tangan Minimalis",category:"Aksesori",price:129000,emoji:"⌚",bg:"#f5e9dc",tag:"Favorit"},
+  {id:3,name:"Tas Selempang",category:"Fashion",price:99000,emoji:"👜",bg:"#f4e5e4",tag:"Baru"},
+  {id:4,name:"Speaker Bluetooth",category:"Elektronik",price:215000,emoji:"🔊",bg:"#e6e9df",tag:"Populer"},
+  {id:5,name:"Kacamata Modern",category:"Aksesori",price:75000,emoji:"🕶️",bg:"#e9e5f3",tag:""},
+  {id:6,name:"Sepatu Casual",category:"Fashion",price:245000,emoji:"👟",bg:"#e9e8df",tag:"Favorit"},
+  {id:7,name:"Kamera Mini",category:"Elektronik",price:320000,emoji:"📷",bg:"#e1eeee",tag:"Baru"},
+  {id:8,name:"Topi Everyday",category:"Fashion",price:65000,emoji:"🧢",bg:"#f4edda",tag:""}
+];
+let cart = [];
+let activeCategory = "Semua";
+let toastTimer;
+
+const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+
+function renderProducts(){
+  let shown = products.filter(p => (activeCategory==="Semua" || p.category===activeCategory) &&
+    p.name.toLowerCase().includes(searchInput.value.trim().toLowerCase()));
+  if(sortSelect.value==="low") shown.sort((a,b)=>a.price-b.price);
+  if(sortSelect.value==="high") shown.sort((a,b)=>b.price-a.price);
+  productGrid.innerHTML = shown.map(p=>`
+    <article class="product-card">
+      <div class="product-visual" style="--product-bg:${p.bg}">
+        ${p.tag?`<span class="tag">${p.tag}</span>`:""}<span aria-hidden="true">${p.emoji}</span>
+      </div>
+      <div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3>
+        <div class="product-bottom"><strong class="price">${rupiah(p.price)}</strong>
+          <button class="add-button" data-add="${p.id}">+ Keranjang</button></div>
+      </div>
+    </article>`).join("");
+  document.getElementById("emptyState").classList.toggle("hidden",shown.length!==0);
+}
+function showToast(message){
+  const toast=document.getElementById("toast"); toast.textContent=message; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+function addToCart(id){
+  const item=cart.find(x=>x.id===id);
+  if(item)item.qty++; else cart.push({id,qty:1});
+  renderCart(); showToast("Produk berhasil ditambahkan ke keranjang.");
+}
+function changeQty(id,amount){
+  const item=cart.find(x=>x.id===id); if(!item)return;
+  item.qty+=amount; if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+  renderCart();
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();showToast("Produk dihapus dari keranjang.");}
+function renderCart(){
+  const count=cart.reduce((sum,item)=>sum+item.qty,0);
+  const total=cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price*item.qty,0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("subtotal").textContent=rupiah(total);
+  document.getElementById("cartItems").innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);
+    return `<div class="cart-row"><div class="cart-thumb" style="--product-bg:${p.bg}">${p.emoji}</div>
+      <div><h4>${p.name}</h4><small>${rupiah(p.price)}</small><div class="qty-control">
+        <button data-qty="${p.id}" data-change="-1" aria-label="Kurangi ${p.name}">−</button><span>${item.qty}</span>
+        <button data-qty="${p.id}" data-change="1" aria-label="Tambah ${p.name}">+</button></div>
+        <button class="remove-button" data-remove="${p.id}">Hapus</button></div><strong class="price">${rupiah(p.price*item.qty)}</strong></div>`;
+  }).join("");
+  document.getElementById("cartEmpty").classList.toggle("hidden",count>0);
+  document.getElementById("cartItems").classList.toggle("hidden",count===0);
+  document.getElementById("checkoutButton").disabled=count===0;
+}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartDrawer").setAttribute("aria-hidden","false");document.getElementById("overlay").classList.remove("hidden");}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartDrawer").setAttribute("aria-hidden","true");document.getElementById("overlay").classList.add("hidden");}
+
+productGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(btn)addToCart(Number(btn.dataset.add));});
+document.getElementById("cartItems").addEventListener("click",e=>{
+  const qty=e.target.closest("[data-qty]"), remove=e.target.closest("[data-remove]");
+  if(qty)changeQty(Number(qty.dataset.qty),Number(qty.dataset.change));
+  if(remove)removeItem(Number(remove.dataset.remove));
+});
+document.getElementById("categoryFilters").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-category]");if(!btn)return;
+  activeCategory=btn.dataset.category;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));renderProducts();
+});
+searchInput.addEventListener("input",renderProducts);
+sortSelect.addEventListener("change",renderProducts);
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+  const total=cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price*item.qty,0);
+  document.getElementById("orderTotal").textContent=rupiah(total);
+  closeCart();document.getElementById("checkoutModal").classList.remove("hidden");
+});
+function finishCheckout(){cart=[];renderCart();document.getElementById("checkoutModal").classList.add("hidden");showToast("Terima kasih sudah berbelanja!");}
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("checkoutModal").classList.add("hidden"));
+document.getElementById("finishCheckout").addEventListener("click",finishCheckout);
+document.getElementById("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal")document.getElementById("checkoutModal").classList.add("hidden");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();document.getElementById("checkoutModal").classList.add("hidden");}});
+renderProducts();renderCart();
+
+</script>
+</body>
+</html>
